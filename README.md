@@ -1,6 +1,32 @@
+# Localization on an existing map
+
 [English](README.md) | [简体中文](README_zh.md)
 
-# Localization on an existing map
+## Node interfaces and wiring
+
+Localize the robot on an existing map. Feed localization health to navigation and pose to the consumers that need the robot’s map-frame location.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `localization` | `tick`, `finish`, `policy_command` | `status`, `pose`, `health` | caller / timer | navigation / caller |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`localization`)
+
+Port definitions · [interfaces.md](docs/interfaces.md) · [config.py](src/localization/config.py) · [node.py](src/localization/node.py)
+
+Example connections
+
+- [examples/dataflow.yaml](examples/dataflow.yaml) — `caller/policy_command` → `localization/policy_command`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `main` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/localization/node.py) |
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
